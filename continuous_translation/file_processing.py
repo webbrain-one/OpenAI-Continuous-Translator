@@ -39,7 +39,7 @@ def process_files(repo_path: str, config, translate_func: str):
                 continue
             file_path = os.path.join(root, file)
             logging.info(f"Processing file: {file_path}")
-            with open(file_path, "r") as f:
+            with open(file_path, "r", encoding="utf-8", errors="replace") as f:
                 content = f.read()
 
             file_type_prompt = get_prompt_based_on_file_type(
